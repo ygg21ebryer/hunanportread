@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="cy" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elis Bryer | Hunanbortread Rhyngweithiol</title>
+    <!-- Ffontiau Inter a Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            800: '#1b4332',
+                            900: '#122e22',
+                            100: '#d8f3dc',
+                        },
+                        ocean: {
+                            600: '#006d77',
+                            700: '#005057',
+                            100: '#edf6f9',
+                        },
+                        sand: {
+                            50: '#faf7f2',
+                            100: '#f3ede2',
+                            200: '#e5dccb',
+                        },
+                        terracotta: {
+                            500: '#e07a5f',
+                            600: '#c96247',
+                            100: '#fbeae5',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #faf7f2;
+            color: #1f2937;
+        }
+        /* Cuddio bar sgrolio ar ddewislenni llorweddol */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Effaith hofran ar gardiau'r oriel */
+        .gallery-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease;
+        }
+        .gallery-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 35px -12px rgba(27, 67, 50, 0.18);
+        }
+        /* Llinell gysylltu'r daith */
+        .route-badge {
+            box-shadow: 0 4px 14px rgba(0, 109, 119, 0.18);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-forest-800 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- BAR LLYWIO GWYDR AR Y TOP (GLASSMORPHISM)                             -->
+    <!-- ===================================================================== -->
+    <nav class="fixed top-0 inset-x-0 z-50 bg-sand-50/85 backdrop-blur-lg border-b border-sand-200/80 transition-all">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Logo / Enw -->
+            <a href="#hafan" class="flex items-center gap-2.5 group">
+                <span class="w-9 h-9 rounded-xl bg-forest-800 text-white font-display font-extrabold text-sm flex items-center justify-center group-hover:bg-ocean-600 transition-colors">
+                    EB
+                </span>
+                <div>
+                    <span class="font-display font-bold text-forest-900 text-base block leading-none">Elis Bryer</span>
+                    <span class="text-[11px] font-medium text-ocean-600 block mt-0.5">Hunanbortread • Bagloriaeth Cymru</span>
+                </div>
+            </a>
+
+            <!-- Dolenni Bwrdd Gwaith -->
+            <div class="hidden md:flex items-center gap-1">
+                <a href="#hafan" class="px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-sand-100 transition-colors">Amdana i</a>
+                <a href="#personoliaeth" class="px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-sand-100 transition-colors">Personoliaeth</a>
+                <a href="#barn-eraill" class="px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-sand-100 transition-colors">Barn Eraill</a>
+                <a href="#fy-dyfodol" class="px-3.5 py-2 rounded-xl text-sm font-medium text-gray-700 hover:text-forest-800 hover:bg-sand-100 transition-colors">Fy Dyfodol</a>
+                <a href="#crynodeb-cv" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-forest-800 text-white hover:bg-ocean-600 transition-colors">Crynodeb CV</a>
+            </div>
+
+            <!-- Botwm Hamburger ar gyfer Ffôn Symudol -->
+            <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Agor dewislen" class="md:hidden p-2.5 rounded-xl bg-sand-100 text-forest-800 hover:bg-sand-200 transition-colors">
+                <svg id="hamburger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+                <svg id="close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Dewislen Ffôn Symudol -->
+        <div id="mobile-menu" class="hidden md:hidden bg-sand-50 border-b border-sand-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <a href="#hafan" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-800 hover:bg-sand-100">🧭 Amdana i</a>
+            <a href="#personoliaeth" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-800 hover:bg-sand-100">✨ Personoliaeth a Sgiliau (Cam 1 &amp; 2)</a>
+            <a href="#barn-eraill" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-800 hover:bg-sand-100">💬 Barn Eraill Amdanaf (Cam 3)</a>
+            <a href="#fy-dyfodol" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold text-gray-800 hover:bg-sand-100">🌅 Bwrdd Naws a'r Dyfodol (Cam 4)</a>
+            <a href="#crynodeb-cv" onclick="closeMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-semibold bg-forest-800 text-white mt-2">📄 Crynodeb CV Rhyngweithiol (Cam 5)</a>
+        </div>
+    </nav>
+
+    <!-- ===================================================================== -->
+    <!-- BANER HERO: FY NHAITH A FY NYFODOL                                    -->
+    <!-- ===================================================================== -->
+    <header id="hafan" class="pt-24 pb-16 sm:pt-32 sm:pb-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden bg-gradient-to-br from-forest-900 via-forest-800 to-ocean-700 text-white">
+        <!-- Patrwm Tonnau a Mynyddoedd Cefndir -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none">
+            <svg class="w-full h-full" viewBox="0 0 1200 600" fill="none" preserveAspectRatio="none">
+                <path d="M0 450 Q 300 320 600 430 T 1200 390 L 1200 600 L 0 600 Z" fill="white"/>
+                <path d="M0 510 Q 400 420 800 500 T 1200 460 L 1200 600 L 0 600 Z" fill="white"/>
+                <circle cx="980" cy="140" r="90" stroke="white" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/20 text-xs sm:text-sm font-semibold text-sand-100">
+                        <span>🏴󠁧󠁢󠁷󠁬󠁳󠁿</span>
+                        <span>Bagloriaeth Cymru • Cyrchfannau'r Dyfodol (Tasg 1a)</span>
+                    </div>
+
+                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1]">
+                        Fy Nhaith a Fy Nyfodol <span class="text-terracotta-500">—</span> Elis Bryer
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-sand-100/90 leading-relaxed max-w-2xl">
+                        Croeso i'm hunanbortread rhyngweithiol. Rwy'n berson cymdeithasol, brwdfrydig ac ymarferol sy'n caru bod yn yr awyr agored, syrffio, chwarae pêl-droed a theithio rhwng cefn gwlad Cymru ac arfordir Sbaen.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="#personoliaeth" class="px-6 py-3.5 rounded-2xl bg-terracotta-500 hover:bg-terracotta-600 text-white font-semibold text-sm sm:text-base shadow-lg transition-all">
+                            Dechrau'r Daith ↓
+                        </a>
+                        <a href="#fy-dyfodol" class="px-6 py-3.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base border border-white/25 backdrop-blur-sm transition-all">
+                            Gweld Fy Mwrdd Naws 🌅
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cerdyn Cyfeiriadau'r Daith (Compass Card) -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-7 space-y-4 shadow-xl">
+                        <div class="flex items-center justify-between border-b border-white/15 pb-3.5">
+                            <span class="text-xs font-bold uppercase tracking-widest text-terracotta-100">Crynodeb Cyflym</span>
+                            <span class="text-xl">🧭</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3.5">
+                            <div class="p-3.5 rounded-2xl bg-black/20">
+                                <span class="text-xs text-sand-200 block">Personoliaeth</span>
+                                <span class="font-display font-bold text-base sm:text-lg text-white mt-0.5 block">ESFP-T (Diddanwr)</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-black/20">
+                                <span class="text-xs text-sand-200 block">Ieithoedd</span>
+                                <span class="font-display font-bold text-base sm:text-lg text-white mt-0.5 block">Cymraeg, Saesneg, Sbaeneg</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-black/20">
+                                <span class="text-xs text-sand-200 block">Yr Awyr Agored</span>
+                                <span class="font-display font-bold text-base sm:text-lg text-white mt-0.5 block">Syrffio a Pêl-droed</span>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-black/20">
+                                <span class="text-xs text-sand-200 block">Cyrchfannau</span>
+                                <span class="font-display font-bold text-base sm:text-lg text-white mt-0.5 block">Cymru &amp; Sbaen</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ADRAN 1: CAM 1 A 2 - HUNANYMWYBYDDIAETH A SGILIAU                     -->
+    <!-- ===================================================================== -->
+    <section id="personoliaeth" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <!-- Penawd Adran gyda Bathodyn Taith -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-100 text-ocean-700 text-xs font-bold uppercase tracking-wider route-badge mb-3">
+                    <span>Cam 1 a 2</span>
+                    <span>•</span>
+                    <span>Hunanymwybyddiaeth a Dadansoddiad</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-900">
+                    Fy Mhersonoliaeth: ESFP-T “Y Diddanwr”
+                </h2>
+            </div>
+            <p class="text-sm text-gray-600 max-w-md">
+                Canlyniadau fy mhrofion <strong>16 Personalities</strong> a <strong>Gyrfaoedd Cymru</strong>. Clicia ar bob canran isod i archwilio fy nodweddion.
+            </p>
+        </div>
+
+        <!-- Archwiliwr Rhyngweithiol ESFP-T -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand-200 shadow-sm mb-10">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
+                <button onclick="selectTrait(0)" id="trait-btn-0" class="trait-card p-4 rounded-2xl border-2 border-forest-800 bg-forest-800 text-white text-left transition-all">
+                    <span class="font-display text-2xl sm:text-3xl font-extrabold block">75%</span>
+                    <span class="text-xs sm:text-sm font-semibold opacity-95">Allblyg</span>
+                </button>
+                <button onclick="selectTrait(1)" id="trait-btn-1" class="trait-card p-4 rounded-2xl border-2 border-sand-200 bg-sand-50 hover:border-ocean-600 text-forest-900 text-left transition-all">
+                    <span class="font-display text-2xl sm:text-3xl font-extrabold text-ocean-600 block">59%</span>
+                    <span class="text-xs sm:text-sm font-semibold text-gray-700">Arsylwi</span>
+                </button>
+                <button onclick="selectTrait(2)" id="trait-btn-2" class="trait-card p-4 rounded-2xl border-2 border-sand-200 bg-sand-50 hover:border-ocean-600 text-forest-900 text-left transition-all">
+                    <span class="font-display text-2xl sm:text-3xl font-extrabold text-ocean-600 block">68%</span>
+                    <span class="text-xs sm:text-sm font-semibold text-gray-700">Teimlo</span>
+                </button>
+                <button onclick="selectTrait(3)" id="trait-btn-3" class="trait-card p-4 rounded-2xl border-2 border-sand-200 bg-sand-50 hover:border-terracotta-500 text-forest-900 text-left transition-all">
+                    <span class="font-display text-2xl sm:text-3xl font-extrabold text-terracotta-600 block">63%</span>
+                    <span class="text-xs sm:text-sm font-semibold text-gray-700">Chwilfrydig</span>
+                </button>
+                <button onclick="selectTrait(4)" id="trait-btn-4" class="trait-card col-span-2 sm:col-span-1 p-4 rounded-2xl border-2 border-sand-200 bg-sand-50 hover:border-terracotta-500 text-forest-900 text-left transition-all">
+                    <span class="font-display text-2xl sm:text-3xl font-extrabold text-terracotta-600 block">67%</span>
+                    <span class="text-xs sm:text-sm font-semibold text-gray-700">Cythryblus</span>
+                </button>
+            </div>
+
+            <!-- Blwch Mewnwelediad Byw -->
+            <div class="p-5 sm:p-6 rounded-2xl bg-ocean-100/70 border border-ocean-600/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span id="trait-tag" class="text-xs font-bold uppercase tracking-wider text-ocean-700">Nodwedd Ddewisiedig</span>
+                    <h3 id="trait-title" class="font-display text-xl font-bold text-forest-900 mt-0.5">
+                        75% Allblyg (Extroverted)
+                    </h3>
+                    <p id="trait-desc" class="text-sm sm:text-base text-gray-700 mt-1.5 leading-relaxed">
+                        Rwy'n cael egni wrth fod o gwmpas pobl. Rwy'n teimlo'n gyfforddus yn siarad â phobl newydd, yn cysylltu'n hawdd mewn sefyllfaoedd cymdeithasol ac yn mwynhau siarad o flaen grŵp.
+                    </p>
+                </div>
+                <div class="shrink-0 bg-white px-4 py-3 rounded-2xl border border-sand-200 text-center">
+                    <span class="text-xs text-gray-500 block">Math Personoliaeth</span>
+                    <span class="font-display font-extrabold text-forest-800 text-lg">ESFP-T</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cymhariaeth Dwy Golofn: Cryfderau vs Gwendidau a Chamau Datblygu -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <!-- Colofn 1: Fy Nghryfderau -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-10 h-10 rounded-2xl bg-forest-100 text-forest-800 flex items-center justify-center text-xl font-bold">✓</span>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-forest-900">Fy Nghryfderau</h3>
+                        <p class="text-xs text-gray-500">Beth rwy'n ei gynnig mewn tîm ac yn y gweithle</p>
+                    </div>
+                </div>
+                <ul class="space-y-3.5 text-sm sm:text-base text-gray-700">
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-forest-800 block">Cymdeithasol a Chyfathrebwr Da</strong>
+                        Yn mwynhau cwrdd â phobl newydd a helpu pawb i deimlo'n gyfforddus ac yn rhan o'r grŵp.
+                    </li>
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-forest-800 block">Aelod Tîm Cydymdeimladol</strong>
+                        Yn parchu barn pobl eraill, yn gwrando ar eu syniadau ac yn ystyried eu teimladau.
+                    </li>
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-forest-800 block">Ymarferol ac Awyddus i Ddysgu</strong>
+                        Yn dilyn cyfarwyddiadau'n gywir ac yn barod i ofyn cwestiynau pan nad wyf yn deall rhywbeth.
+                    </li>
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-forest-800 block">Penderfynol a Dyfalbarhaus</strong>
+                        Yn cadw agwedd bositif ac yn dal ati pan fydd pethau'n mynd yn anodd.
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Colofn 2: Gwendidau a Chamau Datblygu -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand-200 shadow-sm">
+                <div class="flex items-center gap-3 mb-5">
+                    <span class="w-10 h-10 rounded-2xl bg-terracotta-100 text-terracotta-600 flex items-center justify-center text-xl font-bold">↗</span>
+                    <div>
+                        <h3 class="font-display text-xl font-bold text-forest-900">Gwendidau a Chamau Datblygu</h3>
+                        <p class="text-xs text-gray-500">Meysydd i'w cryfhau ar gyfer y dyfodol</p>
+                    </div>
+                </div>
+                <ul class="space-y-3.5 text-sm sm:text-base text-gray-700">
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-terracotta-600 block">Canolbwyntio ar Dasgau Hir</strong>
+                        Gall cymdeithasu dynnu fy sylw. <em>Cam datblygu:</em> Rhannu gwaith yn gamau llai a pharhau'n ffocysedig nes gorffen.
+                    </li>
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-terracotta-600 block">Gorbryderu am Farn Eraill</strong>
+                        Gallaf fod yn hunanfeirniadol. <em>Cam datblygu:</em> Magu hyder yn fy ngalluoedd a peidio â poeni am bethau diangen.
+                    </li>
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-terracotta-600 block">Bod yn Fyrbwyll neu'n Swnllyd</strong>
+                        Weithiau rwy'n gweithredu heb feddwl neu'n siarad gormod gyda ffrindiau. <em>Cam datblygu:</em> Ystyried canlyniadau cyn penderfynu.
+                    </li>
+                    <li class="p-3.5 rounded-2xl bg-sand-50 border border-sand-200/70">
+                        <strong class="text-terracotta-600 block">Trefnusrwydd Gwaith</strong>
+                        <em>Cam datblygu:</em> Bod yn fwy trefnus fel bod tasgau o safon uchel yn cael eu cwblhau'n gyflymach.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Baner Gyrfaoedd Addas (Gyrfaoedd Cymru) -->
+        <div class="rounded-3xl bg-forest-800 text-white p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+                <span class="text-xs font-bold uppercase tracking-wider text-terracotta-100">Cwisiau Gyrfaoedd Cymru</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold">Meysydd Gyrfa sy'n Gweddu i Fy Mhersonoliaeth</h3>
+                <p class="text-sm text-sand-100 leading-relaxed">
+                    Yn lle swydd ddesg ddiflas mewn swyddfa, byddai gyrfa ymarferol a phrysur lle gallaf gyfathrebu a helpu eraill yn addas iawn i mi:
+                </p>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0">
+                <span class="px-4 py-2 rounded-xl bg-white/15 border border-white/20 text-sm font-semibold">🩺 Gofal ac Iechyd</span>
+                <span class="px-4 py-2 rounded-xl bg-white/15 border border-white/20 text-sm font-semibold">🎓 Addysg</span>
+                <span class="px-4 py-2 rounded-xl bg-white/15 border border-white/20 text-sm font-semibold">💼 Busnes</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ADRAN 2: CAM 3 - BARN POBL ERAILL AMDANAF                             -->
+    <!-- ===================================================================== -->
+    <section id="barn-eraill" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-sand-100/80 border-y border-sand-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-terracotta-100 text-terracotta-600 text-xs font-bold uppercase tracking-wider route-badge mb-3">
+                        <span>Cam 3a a 3b</span>
+                        <span>•</span>
+                        <span>Holiadur Di-enw (Google Forms)</span>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-900">
+                        “Beth yw eich barn arna i, Elis?”
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-600 max-w-md">
+                    Casglais adborth di-enw gan fy ffrindiau a fy nghyd-ddisgyblion i gael darlun cwbl onest o sut mae eraill yn fy ngweld.
+                </p>
+            </div>
+
+            <!-- Carwsél / Rheolydd Dyfyniadau + Wal Ddyfyniadau -->
+            <div class="bg-forest-900 text-white rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden shadow-md">
+                <div class="flex items-center justify-between mb-4">
+                    <span class="text-xs font-bold uppercase tracking-widest text-terracotta-500">Sylw Dan Sylw • Adborth Di-enw</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="prevQuote()" aria-label="Dyfyniad blaenorol" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">←</button>
+                        <button onclick="nextQuote()" aria-label="Dyfyniad nesaf" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors">→</button>
+                    </div>
+                </div>
+                <blockquote id="featured-quote" class="font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug text-sand-50 min-h-[5.5rem] flex items-center">
+                    “Mae Elis yn boi bach efo calon mawr, mae wedi goroesi trwy thick a thin ac mae yn wynebu y dydd efo gwên mawr.”
+                </blockquote>
+                <div class="mt-4 flex items-center justify-between text-xs text-sand-200">
+                    <span id="featured-quote-author">Ffrind Agos • Ymateb Google Forms</span>
+                    <span id="featured-quote-counter">1 / 6</span>
+                </div>
+            </div>
+
+            <!-- Grid o'r 6 Prif Ddyfyniad -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
+                <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-xs">
+                    <p class="text-sm text-gray-700 italic leading-relaxed">“Siaradus mewn ffordd, doniol iawn ac yn codi ysbryd pobl trist.”</p>
+                    <span class="inline-block mt-3 text-[11px] font-bold uppercase text-ocean-600 bg-ocean-100 px-2.5 py-0.5 rounded-md">Cyd-ddisgybl</span>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-xs">
+                    <p class="text-sm text-gray-700 italic leading-relaxed">“Mae Elis yn ffrind da sydd wastad yn gwneud i fi chwerthin.”</p>
+                    <span class="inline-block mt-3 text-[11px] font-bold uppercase text-forest-800 bg-forest-100 px-2.5 py-0.5 rounded-md">Ffrind</span>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-xs">
+                    <p class="text-sm text-gray-700 italic leading-relaxed">“Absolute icon, doniol, queen, hwylus, Hapus, awesome!!!”</p>
+                    <span class="inline-block mt-3 text-[11px] font-bold uppercase text-terracotta-600 bg-terracotta-100 px-2.5 py-0.5 rounded-md">Cyd-ddisgybl</span>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-xs">
+                    <p class="text-sm text-gray-700 italic leading-relaxed">“Rwyt ti’n un o’r pobl fwyaf doniol fwi’n gwybod!! Ti’n person hapus a cyfeillgar iawn ac yn really da at sbaeneg!!”</p>
+                    <span class="inline-block mt-3 text-[11px] font-bold uppercase text-ocean-600 bg-ocean-100 px-2.5 py-0.5 rounded-md">Ffrind Ysgol</span>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-xs">
+                    <p class="text-sm text-gray-700 italic leading-relaxed">“Mae Elis Bryer yn berson doniol, clyfar a hyderus. Os oes angen help arnoch gydag unrhyw beth, mae ef wastad yno i helpu.”</p>
+                    <span class="inline-block mt-3 text-[11px] font-bold uppercase text-forest-800 bg-forest-100 px-2.5 py-0.5 rounded-md">Cyd-ddisgybl</span>
+                </div>
+                <div class="p-5 rounded-2xl bg-white border border-sand-200 shadow-xs">
+                    <p class="text-sm text-gray-700 italic leading-relaxed">“Elis, yn fy marn i, rydych chi yn person sy'n cyfeillgar, clyfar, ac dyfalbarhaus... dylset ti fod yn balch ohonot ti dy hun :)”</p>
+                    <span class="inline-block mt-3 text-[11px] font-bold uppercase text-terracotta-600 bg-terracotta-100 px-2.5 py-0.5 rounded-md">Ymateb Di-enw</span>
+                </div>
+            </div>
+
+            <!-- Gwerthusiad Elis o'r Adborth (3 Cherdyn Dadansoddi) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div class="bg-white rounded-3xl p-6 border border-sand-200">
+                    <span class="text-xs font-bold uppercase tracking-wider text-forest-800">1. Cytundeb Cyffredinol</span>
+                    <h3 class="font-display font-bold text-lg text-forest-900 mt-1 mb-2">Caredig, Doniol a Chymdeithasol</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Mae'r rhan fwyaf o bobl yn cytuno fy mod yn berson hapus, dibynadwy a hawdd dod ymlaen â fi, sy'n sicrhau nad oes neb yn cael ei adael allan o'r grŵp.
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-sand-200">
+                    <span class="text-xs font-bold uppercase tracking-wider text-ocean-600">2. Beth Wnaeth Fy Synnu?</span>
+                    <h3 class="font-display font-bold text-lg text-forest-900 mt-1 mb-2">Ymddangos Mor Hyderus</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Roeddwn i'n synnu bod cymaint o bobl yn fy nisgrifio fel person hyderus, gan nad wyf bob amser yn teimlo'n hyderus mewn sefyllfaoedd newydd neu anghyfforddus.
+                    </p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-sand-200">
+                    <span class="text-xs font-bold uppercase tracking-wider text-terracotta-600">3. Sut Rwy'n Defnyddio'r Adborth</span>
+                    <h3 class="font-display font-bold text-lg text-forest-900 mt-1 mb-2">Gwell Ffocws a Threfn</h3>
+                    <p class="text-sm text-gray-600 leading-relaxed">
+                        Mae'r adborth yn dangos fy nghryfder mewn tîm, ond rwy'n gwybod bod angen i mi reoli fy egni, bod yn llai byrbwyll a chadw ffocws ar fy ngwaith.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ADRAN 3: CAM 4 - BWRDD NAWS A DYHEADAU AM Y DYFODOL                   -->
+    <!-- ===================================================================== -->
+    <section id="fy-dyfodol" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-forest-100 text-forest-800 text-xs font-bold uppercase tracking-wider route-badge mb-3">
+                    <span>Cam 4</span>
+                    <span>•</span>
+                    <span>Dyheadau a Bwrdd Naws</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-900">
+                    Fy Nyfodol Delfrydol
+                </h2>
+            </div>
+            <p class="text-sm text-gray-600 max-w-md">
+                Hidlo yn ôl categori neu clicio ar unrhyw lun yn y bwrdd naws i ddarllen fy nghynlluniau llawn.
+            </p>
+        </div>
+
+        <!-- Tabiau Hidlo Bwrdd Naws -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+            <button onclick="filterMoodboard('all', this)" class="mood-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-forest-800 text-white whitespace-nowrap transition-all">
+                Y Cyfan (6)
+            </button>
+            <button onclick="filterMoodboard('cartrefi', this)" class="mood-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-sand-200 text-gray-700 hover:bg-sand-100 whitespace-nowrap transition-all">
+                🏡 Cartrefi: Sbaen a Chymru
+            </button>
+            <button onclick="filterMoodboard('gyrfa-teulu', this)" class="mood-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-sand-200 text-gray-700 hover:bg-sand-100 whitespace-nowrap transition-all">
+                👨‍👩‍👧‍👦 Gyrfa, Teulu ac Arian
+            </button>
+            <button onclick="filterMoodboard('awyr-agored', this)" class="mood-filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-sand-200 text-gray-700 hover:bg-sand-100 whitespace-nowrap transition-all">
+                🏄‍♂️ Awyr Agored a Chwaraeon
+            </button>
+        </div>
+
+        <!-- ORIEL BWRDD NAWS RHYNGWEITHIOL (6 Cerdyn gyda lluniau o'r un ffolder ag index.html) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            <!-- Cerdyn 1: Sbaen ger y Môr -->
+            <article onclick="openMoodModal(0)" data-cat="cartrefi" class="gallery-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sand-200 flex flex-col">
+                <div class="relative h-56 bg-gradient-to-br from-ocean-600 via-ocean-700 to-terracotta-500 flex items-center justify-center overflow-hidden">
+                    <img src="sbaen.jpg" alt="Hen dŷ traddodiadol ger y môr yn Sbaen" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                    <div class="text-center text-white p-4">
+                        <span class="text-4xl block mb-1">🇪🇸 🌊</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Arfordir Sbaen</span>
+                    </div>
+                    <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                        Clicia am fwy +
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-terracotta-600">Cartrefi • Sbaen</span>
+                        <h3 class="font-display font-bold text-xl text-forest-900 mt-1 mb-2">Hen Dŷ Traddodiadol ger y Môr</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Byw ger y môr yn agos i Barcelona neu Bilbao gyda golygfa hardd, gwylio FC Barcelona neu Athletic Bilbao, ac ystyried costau byw arfordirol.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cerdyn 2: Ysgubor yng Nghymru -->
+            <article onclick="openMoodModal(1)" data-cat="cartrefi" class="gallery-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sand-200 flex flex-col">
+                <div class="relative h-56 bg-gradient-to-br from-forest-900 to-forest-800 flex items-center justify-center overflow-hidden">
+                    <img src="cymru.jpg" alt="Ysgubor wedi'i foderneiddio yng Nghymru" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                    <div class="text-center text-white p-4">
+                        <span class="text-4xl block mb-1">🏴󠁧󠁢󠁷󠁬󠁳󠁿 🏡</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Cefn Gwlad Cymru</span>
+                    </div>
+                    <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                        Clicia am fwy +
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-forest-800">Cartrefi • Cymru</span>
+                        <h3 class="font-display font-bold text-xl text-forest-900 mt-1 mb-2">Ysgubor Wedi'i Moderneiddio</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Cartref yng nghefn gwlad Cymru tua 10 munud o siopau, archfarchnadoedd, caffis, bwytai, campfa a chaeau pêl-droed ar gyfer preifatrwydd.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cerdyn 3: Gwaith Gweithgar mewn Tîm -->
+            <article onclick="openMoodModal(2)" data-cat="gyrfa-teulu" class="gallery-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sand-200 flex flex-col">
+                <div class="relative h-56 bg-gradient-to-br from-ocean-700 to-forest-800 flex items-center justify-center overflow-hidden">
+                    <img src="gyrfa.jpg" alt="Gwaith tîm a siarad â phobl" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                    <div class="text-center text-white p-4">
+                        <span class="text-4xl block mb-1">🤝 💼</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Gyrfa Pobl</span>
+                    </div>
+                    <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                        Clicia am fwy +
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-ocean-600">Gyrfa • Dim Desg!</span>
+                        <h3 class="font-display font-bold text-xl text-forest-900 mt-1 mb-2">Swydd Brysur ac Amrywiol</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Gweithio mewn tîm lle gallaf symud o gwmpas a siarad â phobl drwy'r dydd heb ormod o straen, yn hytrach nag eistedd wrth ddesg.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cerdyn 4: Teulu, Arian a Cheir -->
+            <article onclick="openMoodModal(3)" data-cat="gyrfa-teulu" class="gallery-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sand-200 flex flex-col">
+                <div class="relative h-56 bg-gradient-to-br from-terracotta-500 to-amber-600 flex items-center justify-center overflow-hidden">
+                    <img src="teulu.jpg" alt="Teulu hapus a cheir dibynadwy" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                    <div class="text-center text-white p-4">
+                        <span class="text-4xl block mb-1">👨‍👩‍👧‍👦 🚙</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Teulu a Cheir</span>
+                    </div>
+                    <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                        Clicia am fwy +
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-terracotta-600">Blaenoriaeth Rhif 1</span>
+                        <h3 class="font-display font-bold text-xl text-forest-900 mt-1 mb-2">Teulu, Cydbwysedd a Cheir</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Fy nheulu yw'r peth pwysicaf. Cyflog da ar gyfer gwyliau tramor blynyddol a cheir teuluol dibynadwy fel Volvo XC40, BMW X5 neu gar trydan.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cerdyn 5: Syrffio a'r Awyr Agored -->
+            <article onclick="openMoodModal(4)" data-cat="awyr-agored" class="gallery-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sand-200 flex flex-col">
+                <div class="relative h-56 bg-gradient-to-br from-ocean-600 to-forest-800 flex items-center justify-center overflow-hidden">
+                    <img src="syrffio.jpg" alt="Syrffio a cherdded yn yr awyr agored" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                    <div class="text-center text-white p-4">
+                        <span class="text-4xl block mb-1">🏄‍♂️ 🥾</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Syrffio a Natur</span>
+                    </div>
+                    <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                        Clicia am fwy +
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-forest-800">Awyr Agored</span>
+                        <h3 class="font-display font-bold text-xl text-forest-900 mt-1 mb-2">Syrffio a Cherdded yn y Caeau</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Cael traeth a chefn gwlad gerllaw fel gallaf fynd i syrffio a mynd am dro yn y caeau cyfagos gyda fy nheulu yn rheolaidd.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Cerdyn 6: Pêl-droed ac Ymddeol tua 60 oed -->
+            <article onclick="openMoodModal(5)" data-cat="awyr-agored" class="gallery-card cursor-pointer bg-white rounded-3xl overflow-hidden border border-sand-200 flex flex-col">
+                <div class="relative h-56 bg-gradient-to-br from-forest-900 to-ocean-700 flex items-center justify-center overflow-hidden">
+                    <img src="peldroed.jpg" alt="Pêl-droed, campfa a theithio'r byd" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                    <div class="text-center text-white p-4">
+                        <span class="text-4xl block mb-1">⚽ ✈️</span>
+                        <span class="text-xs font-bold uppercase tracking-wider bg-black/25 px-3 py-1 rounded-full">Pêl-droed ac Ymddeol</span>
+                    </div>
+                    <span class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-black/55 backdrop-blur-sm text-white text-[11px] font-semibold">
+                        Clicia am fwy +
+                    </span>
+                </div>
+                <div class="p-6 flex-1 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase text-ocean-600">Chwaraeon ac Ymddeol</span>
+                        <h3 class="font-display font-bold text-xl text-forest-900 mt-1 mb-2">Pêl-droed a Theithio'r Byd</h3>
+                        <p class="text-sm text-gray-600 leading-relaxed">
+                            Chwarae pêl-droed, mynd i'r gampfa, gwylio Lerpwl a Chymru, ac ymddeol tua 60 oed gyda digon o gynilion i deithio'r byd i gyd.
+                        </p>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- ADRAN 4: CAM 5 - CRYNODEB CV RHYNGWEITHIOL                            -->
+    <!-- ===================================================================== -->
+    <section id="crynodeb-cv" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-sand-100/80 border-t border-sand-200">
+        <div class="max-w-5xl mx-auto">
+            <div class="mb-8">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ocean-100 text-ocean-700 text-xs font-bold uppercase tracking-wider route-badge mb-3">
+                    <span>Cam 5</span>
+                    <span>•</span>
+                    <span>Hunanbortread Creadigol</span>
+                </div>
+                <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-forest-900">
+                    Crynodeb CV Rhyngweithiol — Elis Bryer
+                </h2>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-sand-200 shadow-sm overflow-hidden">
+                <!-- Penawd CV -->
+                <div class="bg-gradient-to-r from-forest-900 to-ocean-700 p-6 sm:p-8 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="font-display text-2xl sm:text-3xl font-extrabold">Elis Bryer</h3>
+                        <p class="text-sand-100 text-sm sm:text-base mt-1">
+                            Personoliaeth ESFP-T • Cyfathrebwr Cymdeithasol • Dysgwr Ymarferol
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">🏴󠁧󠁢󠁷󠁬󠁳󠁿 Cymraeg</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-white/15 text-xs font-bold">🇬🇧 Saesneg</span>
+                        <span class="px-3 py-1.5 rounded-xl bg-terracotta-500 text-xs font-bold">🇪🇸 Sbaeneg</span>
+                    </div>
+                </div>
+
+                <!-- Corff CV -->
+                <div class="p-6 sm:p-8 space-y-6">
+                    <div>
+                        <h4 class="font-display font-bold text-sm uppercase tracking-wider text-ocean-600 mb-2">Proffil Personol</h4>
+                        <p class="text-sm sm:text-base text-gray-700 leading-relaxed">
+                            Unigolyn brwdfrydig, dibynadwy a charedig sy'n mwynhau gweithio mewn tîm a chysylltu â phobl newydd. Mae gennyf sgiliau cyfathrebu cryf yn y Gymraeg, y Saesneg a'r Sbaeneg, ac rwy'n ffynnu mewn amgylcheddau gweithgar ac ymarferol lle gallaf helpu eraill a datrys problemau gyda agwedd bositif.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-5 pt-2">
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200">
+                            <h4 class="font-display font-bold text-forest-900 text-base mb-3">⭐ Sgiliau Allweddol</h4>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li>• Cyfathrebu a gwaith tîm effeithiol</li>
+                                <li>• Cydymdeimlad a gwrando ar eraill</li>
+                                <li>• Ymarferol a barod i ofyn cwestiynau</li>
+                                <li>• Dyfalbarhad ac egni positif</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200">
+                            <h4 class="font-display font-bold text-forest-900 text-base mb-3">🏄‍♂️ Diddordebau</h4>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li>• Syrffio a cherdded yng nghefn gwlad</li>
+                                <li>• Chwarae a gwylio pêl-droed</li>
+                                <li>• Ffitrwydd a mynd i'r gampfa</li>
+                                <li>• Teithio a diwylliant Sbaen</li>
+                            </ul>
+                        </div>
+
+                        <div class="p-5 rounded-2xl bg-sand-50 border border-sand-200">
+                            <h4 class="font-display font-bold text-forest-900 text-base mb-3">🎯 Nodau Gyrfa</h4>
+                            <ul class="space-y-2 text-sm text-gray-700">
+                                <li>• Swydd brysur gyda phobl (dim desg)</li>
+                                <li>• Gofal, iechyd, addysg neu fusnes</li>
+                                <li>• Cydbwysedd da rhwng gwaith a theulu</li>
+                                <li>• Ymddeol tua 60 oed i deithio'r byd</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TROEDYN SYML -->
+    <footer class="bg-forest-900 text-sand-200 py-8 px-4 text-center text-xs sm:text-sm">
+        <p class="font-display font-bold text-white text-base">Elis Bryer — Hunanbortread Rhyngweithiol</p>
+        <p class="mt-1 opacity-80">Bagloriaeth Cymru • Cyrchfannau'r Dyfodol (Tasg 1a)</p>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- FFENESTR MANYLION BWRDD NAWS (MODAL WRTH GLICIO AR LUN YN CAM 4)      -->
+    <!-- ===================================================================== -->
+    <div id="mood-modal" onclick="closeMoodModal(event)" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs p-4 flex items-center justify-center">
+        <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-sand-200 animate-[fadeIn_0.2s_ease-out]">
+            <div id="modal-img-wrap" class="relative h-64 bg-gradient-to-br from-forest-800 to-ocean-600 flex items-center justify-center overflow-hidden">
+                <img id="modal-img" src="" alt="" onerror="this.style.display='none'" class="w-full h-full object-cover z-10">
+                <span id="modal-emoji" class="text-5xl text-white">🌅</span>
+                <button onclick="forceCloseMoodModal()" aria-label="Cau ffenestr" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-black/60 text-white hover:bg-black flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+            <div class="p-6 sm:p-8">
+                <span id="modal-tag" class="text-xs font-bold uppercase tracking-wider text-terracotta-600">Categori</span>
+                <h3 id="modal-title" class="font-display text-2xl font-extrabold text-forest-900 mt-1 mb-3">Teitl</h3>
+                <p id="modal-body" class="text-sm sm:text-base text-gray-700 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT RHYNGWEITHIOL                                              -->
+    <!-- ===================================================================== -->
+    <script>
+        // 1. Dewislen Ffôn Symudol (Hamburger)
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const hamIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            menu.classList.toggle('hidden');
+            hamIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const hamIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+            menu.classList.add('hidden');
+            hamIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+        }
+
+        // 2. Archwiliwr Personoliaeth ESFP-T (Cam 1 & 2)
+        const traits = [
+            {
+                title: '75% Allblyg (Extroverted)',
+                desc: "Rwy'n cael egni wrth fod o gwmpas pobl. Rwy'n teimlo'n gyfforddus yn siarad â phobl newydd, yn cysylltu'n hawdd mewn sefyllfaoedd cymdeithasol ac yn mwynhau siarad o flaen grŵp."
+            },
+            {
+                title: '59% Arsylwi (Observant)',
+                desc: "Rwy'n berson ymarferol sy'n hoffi gwneud pethau go iawn yn hytrach nag eistedd wrth ddesg drwy'r dydd, ac rwy'n barod i ofyn cwestiynau pan nad wyf yn deall rhywbeth."
+            },
+            {
+                title: '68% Teimlo (Feeling)',
+                desc: "Rwy'n ystyried teimladau pobl eraill yn ofalus, yn parchu safbwyntiau gwahanol ac yn gwneud yn siŵr bod pawb yn teimlo'n gyfforddus ac yn rhan o'r grŵp."
+            },
+            {
+                title: '63% Chwilfrydig / Chwilio (Prospecting)',
+                desc: "Rwy'n hyblyg ac yn agored i roi cynnig ar brofiadau newydd, er fy mod yn dysgu bod yn fwy trefnus er mwyn gorffen tasgau ar amser."
+            },
+            {
+                title: '67% Cythryblus (Turbulent)',
+                desc: "Mae'r ganran hon yn dangos fy mod weithiau'n hunanfeirniadol ac yn poeni gormod am farn pobl eraill — maes rwy'n gweithio arno i fagu mwy o hyder."
+            }
+        ];
+
+        function selectTrait(index) {
+            document.getElementById('trait-title').textContent = traits[index].title;
+            document.getElementById('trait-desc').textContent = traits[index].desc;
+
+            const cards = document.querySelectorAll('.trait-card');
+            cards.forEach((card, i) => {
+                if (i === index) {
+                    card.classList.add('border-forest-800', 'bg-forest-800', 'text-white');
+                    card.classList.remove('border-sand-200', 'bg-sand-50', 'text-forest-900');
+                    card.querySelectorAll('span').forEach(s => s.classList.add('text-white'));
+                } else {
+                    card.classList.remove('border-forest-800', 'bg-forest-800', 'text-white');
+                    card.classList.add('border-sand-200', 'bg-sand-50', 'text-forest-900');
+                    card.querySelectorAll('span').forEach(s => s.classList.remove('text-white'));
+                }
+            });
+        }
+
+        // 3. Carwsél Dyfyniadau (Cam 3)
+        const quotes = [
+            {
+                text: "“Mae Elis yn boi bach efo calon mawr, mae wedi goroesi trwy thick a thin ac mae yn wynebu y dydd efo gwên mawr.”",
+                author: "Ffrind Agos • Ymateb Google Forms"
+            },
+            {
+                text: "“Siaradus mewn ffordd, doniol iawn ac yn codi ysbryd pobl trist.”",
+                author: "Cyd-ddisgybl • Ymateb Google Forms"
+            },
+            {
+                text: "“Rwyt ti’n un o’r pobl fwyaf doniol fwi’n gwybod!! Ti’n person hapus a cyfeillgar iawn ac yn really da at sbaeneg!!”",
+                author: "Ffrind Ysgol • Ymateb Google Forms"
+            },
+            {
+                text: "“Mae Elis Bryer yn berson doniol, clyfar a hyderus. Os oes angen help arnoch gydag unrhyw beth, mae ef wastad yno i helpu.”",
+                author: "Cyd-ddisgybl • Ymateb Google Forms"
+            },
+            {
+                text: "“Elis, yn fy marn i, rydych chi yn person sy'n cyfeillgar, clyfar, ac dyfalbarhaus... dylset ti fod yn balch ohonot ti dy hun :)”",
+                author: "Ymateb Di-enw • Google Forms"
+            },
+            {
+                text: "“Absolute icon, doniol, queen, hwylus, Hapus, awesome!!! Mae Elis yn ffrind da sydd wastad yn gwneud i fi chwerthin.”",
+                author: "Ffrind • Ymateb Google Forms"
+            }
+        ];
+
+        let currentQuote = 0;
+
+        function renderQuote() {
+            document.getElementById('featured-quote').textContent = quotes[currentQuote].text;
+            document.getElementById('featured-quote-author').textContent = quotes[currentQuote].author;
+            document.getElementById('featured-quote-counter').textContent = `${currentQuote + 1} / ${quotes.length}`;
+        }
+
+        function nextQuote() {
+            currentQuote = (currentQuote + 1) % quotes.length;
+            renderQuote();
+        }
+
+        function prevQuote() {
+            currentQuote = (currentQuote - 1 + quotes.length) % quotes.length;
+            renderQuote();
+        }
+
+        // 4. Hidlo Bwrdd Naws (Cam 4)
+        function filterMoodboard(category, btn) {
+            const cards = document.querySelectorAll('[data-cat]');
+            const btns = document.querySelectorAll('.mood-filter-btn');
+
+            btns.forEach(b => {
+                b.classList.remove('bg-forest-800', 'text-white');
+                b.classList.add('bg-white', 'border', 'border-sand-200', 'text-gray-700');
+            });
+
+            btn.classList.remove('bg-white', 'border', 'border-sand-200', 'text-gray-700');
+            btn.classList.add('bg-forest-800', 'text-white');
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-cat') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // 5. Ffenestr Manylion Bwrdd Naws (Modal)
+        const moodDetails = [
+            {
+                img: 'sbaen.jpg',
+                emoji: '🇪🇸 🌊',
+                tag: 'Cartrefi • Arfordir Sbaen',
+                title: 'Hen Dŷ Traddodiadol ger y Môr yn Sbaen',
+                body: "Byddwn wrth fy modd yn byw ger y môr yn Sbaen, yn agos i Barcelona neu Bilbao, gan y byddwn yn caru gwylio FC Barcelona neu Athletic Bilbao. Hoffwn fyw mewn hen dŷ traddodiadol gyda golygfa hardd o'r môr, gan ystyried costau byw fel pris y tŷ, biliau a bwyd yn ofalus cyn penderfynu."
+            },
+            {
+                img: 'cymru.jpg',
+                emoji: '🏴󠁧󠁢󠁷󠁬󠁳󠁿 🏡',
+                tag: 'Cartrefi • Cefn Gwlad Cymru',
+                title: 'Ysgubor Wedi’i Moderneiddio yng Nghymru',
+                body: "Yng Nghymru, hoffwn fyw yng nghefn gwlad mewn hen ysgubor sydd wedi cael ei moderneiddio a'i thrawsnewid. Byddai'n ddelfrydol byw tua 10 munud o gyfleusterau fel siopau, archfarchnadoedd, caffis, bwytai, campfa a chaeau pêl-droed — digon agos i'w defnyddio ond gyda phreifatrwydd i mi a fy nheulu."
+            },
+            {
+                img: 'gyrfa.jpg',
+                emoji: '🤝 💼',
+                tag: 'Gyrfa • Dim Desg!',
+                title: 'Swydd Brysur ac Amrywiol mewn Tîm',
+                body: "Yn y dyfodol, hoffwn gael swydd lle gallaf gymdeithasu a siarad â phobl drwy'r dydd. Byddai'n well gen i weithio mewn tîm a symud o gwmpas o le i le yn hytrach nag eistedd wrth ddesg, ac hoffwn swydd sydd ddim yn achosi gormod o straen."
+            },
+            {
+                img: 'teulu.jpg',
+                emoji: '👨‍👩‍👧‍👦 🚙',
+                tag: 'Blaenoriaeth Rhif 1 • Teulu ac Arian',
+                title: 'Teulu Hapus, Cydbwysedd a Cheir Dibynadwy',
+                body: "Nid arian fyddai'r peth pwysicaf, gan mai fy nheulu fyddai fy mlaenoriaeth. Hoffwn ennill cyflog da i fyw'n gyfforddus heb bryderon ariannol, mynd ar sawl gwyliau tramor bob blwyddyn, cael cydbwysedd da rhwng gwaith a bywyd personol, a chael ceir dibynadwy fel Volvo XC40, BMW X5 neu gar trydan."
+            },
+            {
+                img: 'syrffio.jpg',
+                emoji: '🏄‍♂️ 🥾',
+                tag: 'Awyr Agored • Natur a Môr',
+                title: 'Syrffio a Cherdded yn y Caeau',
+                body: "Byddai cael traeth neu gefn gwlad gerllaw fy nghartref yn wych oherwydd rwy'n mwynhau mynd i syrffio a mynd am dro yn y caeau cyfagos gyda fy nheulu i fwynhau profiadau newydd yn yr awyr agored."
+            },
+            {
+                img: 'peldroed.jpg',
+                emoji: '⚽ ✈️',
+                tag: 'Chwaraeon ac Ymddeol tua 60 Oed',
+                title: 'Pêl-droed, Campfa a Theithio’r Byd',
+                body: "Rwy'n mwynhau chwarae pêl-droed, mynd i'r gampfa, a gwylio Lerpwl a Chymru. Yn olaf, hoffwn ymddeol tua 60 oed os oes gennyf ddigon o arian wedi'i gynilo i fyw'n gyfforddus, treulio mwy o amser gyda fy nheulu a theithio'r byd i gyd."
+            }
+        ];
+
+        function openMoodModal(index) {
+            const item = moodDetails[index];
+            const imgEl = document.getElementById('modal-img');
+            imgEl.style.display = 'block';
+            imgEl.src = item.img;
+            imgEl.alt = item.title;
+
+            document.getElementById('modal-emoji').textContent = item.emoji;
+            document.getElementById('modal-tag').textContent = item.tag;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-body').textContent = item.body;
+            document.getElementById('mood-modal').classList.remove('hidden');
+        }
+
+        function closeMoodModal(event) {
+            if (event.target.id === 'mood-modal') {
+                forceCloseMoodModal();
+            }
+        }
+
+        function forceCloseMoodModal() {
+            document.getElementById('mood-modal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
